@@ -109,8 +109,7 @@ function ProductPage() {
     })
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score)
-    .map((entry) => entry.product)
-    .slice(0, 4);
+    .map((entry) => entry.product);
 
   return (
     <div dir="rtl" className="relative min-h-screen overflow-x-hidden bg-background">
@@ -352,7 +351,7 @@ function ProductPage() {
                   {[
                     { id: "fabric", title: "القماش والخامة", content: product.material || product.fabric || "معلومات غير متوفرة" },
                     { id: "care", title: "العناية بالمنتج", content: "يفضل الغسيل الجاف (Dry Clean) أو الغسيل اليدوي بماء بارد وشامبو عبايات مخصص للحفاظ على جودة القماش والتطريز." },
-                    { id: "policy", title: "سياسة الاستبدال", content: "الاستبدال متاح خلال 7 أيام من تاريخ الاستلام بشرط عدم استخدام القطعة ووجود جميع المرفقات." }
+                    { id: "policy", title: "سياسة الاستبدال", content: "الاستبدال متاح خلال 48 ساعة من تاريخ الاستلام، بشرط عدم استخدام القطعة ووجود جميع المرفقات." }
                   ].map(tab => (
                     <div key={tab.id} className="py-0">
                       <button 
@@ -395,7 +394,7 @@ function ProductPage() {
               <h2 className="font-display text-3xl font-bold">قد يعجبك أيضاً</h2>
               <p className="mt-2 text-sm text-muted-foreground">استكشفي تشكيلة تتماشى مع ذوقك</p>
             </motion.header>
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {similarProducts.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
@@ -493,12 +492,12 @@ function ProductPage() {
                         </thead>
                         <tbody>
                           {[
-                            { s: "50", label: "S", l: "50", c: "20", sl: "20" },
-                            { s: "52", label: "M", l: "52", c: "21", sl: "21" },
-                            { s: "54", label: "L", l: "54", c: "22", sl: "22" },
-                            { s: "56", label: "XL", l: "56", c: "23", sl: "23" },
-                            { s: "58", label: "XXL", l: "58", c: "24", sl: "24" },
-                            { s: "60", label: "3XL", l: "60", c: "25", sl: "25" },
+                            { s: "50", label: "S", l: "50", c: "20", sl: "19" },
+                            { s: "52", label: "M", l: "52", c: "21", sl: "20" },
+                            { s: "54", label: "L", l: "54", c: "22", sl: "21" },
+                            { s: "56", label: "XL", l: "56", c: "23", sl: "22" },
+                            { s: "58", label: "XXL", l: "58", c: "24", sl: "23" },
+                            { s: "60", label: "3XL", l: "60", c: "25", sl: "24" },
                           ].map((r, i) => (
                             <tr key={r.s} className="border-b border-border/40 last:border-0 hover:bg-secondary/20 transition-colors">
                               <td className="py-3.5">

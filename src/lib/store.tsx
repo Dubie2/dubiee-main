@@ -526,19 +526,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       refreshData,
       addToCart: (productId, size = "M", color, qty = 1) =>
         setState((s) => {
+          const product = s.products.find((p) => p.id === productId);
           const found = s.cart.find((l) => l.productId === productId && l.size === size && l.color === color);
+          const currentQty = found ? found.qty : 0;
+          const maxStock = product?.stock ?? 999;
+          const allowedQty = Math.min(qty, maxStock - currentQty);
+          if (product && maxStock <= 0) {
+            toast.error("هذا المنتج نفد من المخزون");
+            return s;
+          }
+          if (allowedQty <= 0) {
+            toast.error(`لا يمكن إضافة كمية أكبر، المتوفر: ${maxStock} قطعة فقط`);
+            return s;
+          }
           const cart = found
-            ? s.cart.map((l) => (l === found ? { ...l, qty: l.qty + qty } : l))
-            : [...s.cart, { productId, size, color, qty }];
+            ? s.cart.map((l) => (l === found ? { ...l, qty: l.qty + allowedQty } : l))
+            : [...s.cart, { productId, size, color, qty: allowedQty }];
           return { ...s, cart };
         }),
       setQty: (productId, size, color, qty) =>
-        setState((s) => ({
-          ...s,
-          cart: s.cart
-            .map((l) => (l.productId === productId && l.size === size && l.color === color ? { ...l, qty } : l))
-            .filter((l) => l.qty > 0),
-        })),
+        setState((s) => {
+          const product = s.products.find((p) => p.id === productId);
+          const maxStock = product?.stock ?? 999;
+          const clampedQty = Math.min(Math.max(0, qty), maxStock);
+          if (qty > maxStock) {
+            toast.error(`الحد الأقصى المتوفر: ${maxStock} قطعة`);
+          }
+          return {
+            ...s,
+            cart: s.cart
+              .map((l) => (l.productId === productId && l.size === size && l.color === color ? { ...l, qty: clampedQty } : l))
+              .filter((l) => l.qty > 0),
+          };
+        }),
       removeLine: (productId, size, color) =>
         setState((s) => ({
           ...s,
@@ -623,7 +643,7 @@ export function useStore() {
   return ctx;
 }
 
-export const formatAED = (n: number) => `${n.toLocaleString("en-US")} د.إ`;
+export const formatAED = (n: number) => `${n.toLocaleString("en-US")} ر.ي`;
 
 export function whatsappLink(number: string, text: string) {
   if (!number) return "#";

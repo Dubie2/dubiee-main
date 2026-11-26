@@ -65,8 +65,11 @@ function ProductsPage() {
     let list = state.products.filter(p => {
       // Text Search
       if (q.trim()) {
-        const query = q.toLowerCase();
-        if (!p.name.toLowerCase().includes(query)) {
+        const query = q.trim().toLowerCase();
+        const nameMatch = p.name.toLowerCase().includes(query);
+        const descMatch = p.description?.toLowerCase().includes(query);
+        const fabricMatch = p.fabric?.toLowerCase().includes(query);
+        if (!nameMatch && !descMatch && !fabricMatch) {
           return false;
         }
       }
@@ -159,7 +162,7 @@ function ProductsPage() {
 
       {/* Price Range */}
       <div>
-        <h3 className="font-bold mb-3 text-sm">نطاق السعر (د.إ)</h3>
+        <h3 className="font-bold mb-3 text-sm">نطاق السعر (ر.ي)</h3>
         <div className="flex items-center gap-2">
           <input
             type="number"

@@ -409,7 +409,7 @@ function AdminProducts() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold truncate">{p.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {state.categories.find((c) => c.id === p.categoryId)?.name ?? "—"} · {p.price} د.إ
+                  {state.categories.find((c) => c.id === p.categoryId)?.name ?? "—"} · {p.price} ر.ي
                   {p.images && p.images.length > 1 && (
                     <span className="mr-2 text-primary font-bold">({p.images.length} صور)</span>
                   )}

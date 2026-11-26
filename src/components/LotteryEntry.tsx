@@ -122,7 +122,7 @@ export function LotteryEntry() {
 
   return (
     <>
-      {state.lottery.settings.showButton !== false && (
+      {false && state.lottery.settings.showButton !== false && ( // مخفي مؤقتاً
         <motion.button
           onClick={() => setOpen(true)}
           whileHover={{ scale: 1.05 }}
